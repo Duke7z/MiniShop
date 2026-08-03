@@ -3,9 +3,8 @@ parameters:
     paths:
         - app
     excludePaths:
-        - vendor
-        - temp
-        - log
+        analyseAndScan:
+            - vendor
     ignoreErrors:
         # Nette-specific dynamic properties
         - '#Access to an undefined property Nette\\Database\\Table\\ActiveRow::\$[a-zA-Z_]+#'
