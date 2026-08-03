@@ -1,71 +1,26 @@
 # MiniShop
 
-Professional e-commerce application built with **Nette Framework** demonstrating modern PHP development practices.
+E-commerce application with admin panel built with Nette Framework. Demonstrates REST API integration, AJAX cart, and order management.
 
-[![CI](https://github.com/duke7z/minishop/workflows/CI/badge.svg)](https://github.com/duke7z/minishop/actions)
-[![PHP Version](https://img.shields.io/badge/PHP-8.2-blue.svg)](https://www.php.net/)
-[![Nette](https://img.shields.io/badge/Nette-3.2-green.svg)](https://nette.org/)
+## Stack
 
-## 🎯 Project Goals
+- **Backend:** PHP 8.2, Nette 3.2, MySQL 8.0
+- **Frontend:** Bootstrap 5, Vanilla JavaScript
+- **DevOps:** Docker Compose
+- **Quality:** PHPStan level 7, PSR-12, Codeception
 
-Portfolio project showcasing:
-- Clean, PSR-12 compliant code
-- Modern PHP 8.2+ features
-- Test-driven development
-- RESTful API design
-- Docker containerization
-- CI/CD automation
+## Features
 
-## 🚀 Features
+- **Product catalog** - Search, filters, pagination
+- **AJAX shopping cart** - Real-time updates without page reload
+- **Order processing** - Automatic stock management and order workflow
+- **Admin panel** - Full CRUD for products and orders
+- **REST API** - JSON endpoints for integration
+- **Authentication** - Secure admin access with bcrypt
 
-### Customer Features
-- **Product Catalog** - Browse products with search, filters, and pagination
-- **AJAX Shopping Cart** - Add/update/remove items without page reload
-- **Smart Checkout** - Stock validation and automatic inventory management
-- **Responsive Design** - Bootstrap 5 UI works on all devices
-
-### Admin Panel
-- **Authentication** - Secure login system (admin/admin123)
-- **Product Management** - Full CRUD operations for products
-- **Order Management** - View, filter, and update order status
-- **Stock Control** - Automatic stock reduction on orders, restoration on cancellation
-
-### Developer Features
-- **REST API** - JSON endpoints for products, categories, and search
-- **Code Quality** - PHPStan (level 7), PHP CodeSniffer (PSR-12)
-- **Testing** - Codeception unit tests
-- **CI/CD** - GitHub Actions pipeline
-- **Debugging** - Tracy debugger with database panel
-
-## 🛠 Tech Stack
-
-**Backend:**
-- PHP 8.2+ with Nette Framework 3.2
-- MySQL 8.0
-- Latte template engine
-
-**Frontend:**
-- Bootstrap 5
-- Vanilla JavaScript (AJAX)
-- Responsive design
-
-**Development:**
-- Docker Compose
-- Codeception testing
-- PHPStan static analysis
-- PHP CodeSniffer (PSR-12)
-- GitHub Actions CI/CD
-
-## 📦 Installation
-
-### Prerequisites
-- Docker & Docker Compose
-- Git
-
-### Quick Start
+## Installation
 
 ```bash
-# Clone repository
 git clone https://github.com/duke7z/minishop.git
 cd minishop
 
@@ -75,65 +30,50 @@ docker-compose up -d
 # Install dependencies
 docker-compose exec web composer install
 
-# Set permissions (if needed)
-docker-compose exec web chmod -R 777 temp log
-
 # Access application
-open http://localhost:8082
+http://localhost:8082
 ```
 
-### Database
+Database initializes automatically with sample data (4 categories, 7 products, admin user).
 
-MySQL initializes automatically with sample data:
-- 4 categories
-- 7 products
-- 1 admin user (admin/admin123)
+## Configuration
 
-## 🧪 Testing & Quality
+Admin credentials (default):
+```
+Username: admin
+Password: admin123
+```
+
+Database connection configured in `config/common.neon`.
+
+## Development
 
 ```bash
-# Run all tests
+# Run tests
 docker-compose exec web composer test
 
-# Run specific test suites
-docker-compose exec web composer test:unit
-docker-compose exec web composer test:functional
+# Static analysis
+docker-compose exec web composer phpstan
 
-# Code quality checks
-docker-compose exec web composer phpstan   # Static analysis
-docker-compose exec web composer phpcs     # Code style check
-docker-compose exec web composer phpcbf    # Auto-fix style issues
-
-# Run all checks
-docker-compose exec web composer check
+# Code style check
+docker-compose exec web composer phpcs
 ```
 
-## 🔌 REST API
+## API
 
-All endpoints return JSON responses.
+### `GET /api/products`
+Returns all products as JSON.
 
-### Products
+### `GET /api/product/{id}`
+Returns single product by ID.
 
-```bash
-# List all products
-GET /api/products
+### `GET /api/search?q={query}`
+Search products by title or description.
 
-# Get single product
-GET /api/product/{id}
+### `GET /api/categories`
+Returns all categories.
 
-# Search products
-GET /api/search?q={query}
-```
-
-### Categories
-
-```bash
-# List all categories
-GET /api/categories
-```
-
-### Response Format
-
+**Response format:**
 ```json
 {
   "status": "success",
@@ -142,109 +82,66 @@ GET /api/categories
 }
 ```
 
-## 📂 Project Structure
+## Architecture
 
 ```
 minishop/
 ├── app/
-│   ├── Model/              # Repositories (business logic)
-│   ├── Presenters/         # Controllers (MVC)
-│   │   ├── AdminPresenter  # Admin panel CRUD
+│   ├── Model/              # Repositories (data access)
+│   ├── Presenters/         # Controllers
+│   │   ├── AdminPresenter  # Admin CRUD
 │   │   ├── ApiPresenter    # REST API
 │   │   ├── CartPresenter   # Shopping cart
 │   │   └── templates/      # Latte templates
-│   └── Router/             # Routing configuration
+│   └── Router/             # Routing
 ├── config/
-│   └── common.neon         # DI container & app config
+│   └── common.neon         # DI container config
 ├── database/
-│   └── init.sql            # Schema + sample data
-├── tests/
-│   ├── Unit/               # Unit tests
-│   └── Functional/         # Functional tests
-├── www/
-│   ├── index.php           # Entry point
-│   ├── css/                # Custom styles
-│   └── js/                 # AJAX cart functionality
-├── .github/workflows/      # CI/CD pipeline
-└── docker-compose.yml      # Container orchestration
+│   └── init.sql            # Schema + seed data
+├── tests/                  # Codeception tests
+├── www/                    # Web root
+│   ├── index.php          # Entry point
+│   ├── css/
+│   └── js/                # AJAX cart
+└── docker-compose.yml
 ```
 
-## 🎨 Key Implementation Details
+### Key Components
 
-### Authentication
-- Nette Security with bcrypt password hashing
-- Session-based authentication
+**Authentication**
+- Nette Security with bcrypt
+- Session-based auth
 - Protected admin routes
 
-### Shopping Cart
-- Session-based storage
-- AJAX operations with JSON responses
-- Real-time UI updates
+**Shopping Cart**
+- Session storage
+- AJAX with JSON responses
+- Real-time updates
 
-### Order Management
+**Order Management**
 - Transaction-safe order creation
-- Automatic stock reduction on checkout
-- Stock restoration on order cancellation
+- Automatic stock reduction/restoration
 - Order status workflow (new → processing → shipped → completed)
 
-### Code Quality
-- PSR-12 coding standard
-- Type hints everywhere
-- PHPStan level 7 compliance
-- Comprehensive docblocks
+## Project Structure
 
-## 🚀 Deployment
+**Presenters (MVC Controllers):**
+- `HomepagePresenter` - Product listing with search/filters
+- `ProductPresenter` - Product detail page
+- `CartPresenter` - Shopping cart operations
+- `CheckoutPresenter` - Order creation
+- `AdminPresenter` - Product/order management
+- `ApiPresenter` - REST API endpoints
 
-### Production Checklist
-1. Set `$configurator->setDebugMode(false)` in Bootstrap.php
-2. Update database credentials in config/common.neon
-3. Set strong passwords for admin users
-4. Configure HTTPS
-5. Set proper file permissions (no 777 in production)
-6. Enable OPcache for better performance
+**Repositories:**
+- `ProductRepository` - Product CRUD + search
+- `CategoryRepository` - Category management
+- `OrderRepository` - Order CRUD + stock control
 
-### Environment Variables
-See `.env.example` for required configuration.
+## License
 
-## 📊 Screenshots
+MIT
 
-### Customer Interface
-- Homepage with search & filters
-- Product catalog with pagination
-- AJAX shopping cart
-- Checkout process
+## Author
 
-### Admin Panel
-- Product management (CRUD)
-- Order management & status updates
-- Stock tracking
-
-*(Add actual screenshots when deploying)*
-
-## 🤝 Contributing
-
-This is a portfolio project. Feel free to fork and adapt for your needs.
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Author
-
-**Volodymyr Akimov**
-- GitHub: [@duke7z](https://github.com/duke7z)
-- Email: akimovvova7@gmail.com
-- Portfolio: [Your Portfolio URL]
-
-## 🙏 Acknowledgments
-
-- Built with [Nette Framework](https://nette.org/)
-- UI powered by [Bootstrap 5](https://getbootstrap.com/)
-- Testing with [Codeception](https://codeception.com/)
-- Debugging with [Tracy](https://tracy.nette.org/)
-
----
-
-**Project Status:** ✅ Production Ready
-
-Last Updated: August 2026
+Volodymyr Akimov · [GitHub](https://github.com/duke7z) · akimovvova7@gmail.com
