@@ -1,9 +1,9 @@
 parameters:
     database:
-        host: %env(DB_HOST)::mysql%
-        dbname: %env(DB_NAME)::minishop%
-        user: %env(DB_USER)::shopuser%
-        password: %env(DB_PASSWORD)::shoppass%
+        host: mysql
+        dbname: minishop
+        user: shopuser
+        password: shoppass
 
 application:
     errorPresenter: Error
