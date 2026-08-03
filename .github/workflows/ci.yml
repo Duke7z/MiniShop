@@ -50,7 +50,7 @@ jobs:
           MYSQL_PASSWORD: shoppass
         ports:
           - 3306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3 --hostname=mysql
 
     steps:
     - uses: actions/checkout@v4
@@ -66,12 +66,20 @@ jobs:
       run: composer install --prefer-dist --no-progress
 
     - name: Setup database
-      run: mysql -h 127.0.0.1 -u shopuser -pshoppass minishop < database/init.sql
+      run: |
+        echo "Waiting for MySQL to be ready..."
+        for i in {1..30}; do
+          if mysql -h 127.0.0.1 -P 3306 -u shopuser -pshoppass -e "SELECT 1" >/dev/null 2>&1; then
+            echo "MySQL is ready!"
+            break
+          fi
+          echo "Waiting for MySQL... ($i/30)"
+          sleep 2
+        done
+        mysql -h 127.0.0.1 -P 3306 -u shopuser -pshoppass minishop < database/init.sql
+
+    - name: Create host alias
+      run: echo "127.0.0.1 mysql" | sudo tee -a /etc/hosts
 
     - name: Run tests
       run: composer test
-      env:
-        DB_HOST: 127.0.0.1
-        DB_NAME: minishop
-        DB_USER: shopuser
-        DB_PASSWORD: shoppass
