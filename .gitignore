@@ -1,0 +1,8 @@
+/vendor/
+/temp/*
+!/temp/.gitkeep
+/log/*
+!/log/.gitkeep
+.env
+.DS_Store
+composer.lock

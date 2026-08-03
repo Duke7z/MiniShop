@@ -1,0 +1,80 @@
+{block content}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>{if isset($product)}Edit Product{else}Create New Product{/if}</h1>
+        <a n:href="Admin:default" class="btn btn-outline-secondary">← Back to Products</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                {form productForm}
+                    <div class="mb-3">
+                        {label category_id class => 'form-label' /}
+                        {input category_id}
+                        <div class="invalid-feedback">{inputError category_id}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        {label name class => 'form-label' /}
+                        {input name}
+                        <div class="invalid-feedback">{inputError name}</div>
+                        <div class="form-text">Display name of the product</div>
+                    </div>
+
+                    <div class="mb-3">
+                        {label slug class => 'form-label' /}
+                        {input slug}
+                        <div class="invalid-feedback">{inputError slug}</div>
+                        <div class="form-text">URL-friendly identifier (e.g., wireless-headphones)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        {label description class => 'form-label' /}
+                        {input description}
+                        <div class="invalid-feedback">{inputError description}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {label price class => 'form-label' /}
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                {input price}
+                            </div>
+                            <div class="invalid-feedback">{inputError price}</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            {label stock class => 'form-label' /}
+                            {input stock}
+                            <div class="invalid-feedback">{inputError stock}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        {input submit}
+                        <a n:href="Admin:default" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                {/form}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Tips</h5>
+                <ul class="small">
+                    <li>Use descriptive product names</li>
+                    <li>Slug must be unique and URL-safe</li>
+                    <li>Price must be greater than 0</li>
+                    <li>Stock should reflect actual inventory</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}

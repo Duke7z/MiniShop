@@ -1,0 +1,115 @@
+{block content}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Order #{$order->id}</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        <a n:href="Admin:orders" class="btn btn-outline-secondary">← Back to Orders</a>
+        <a n:href="Sign:out" class="btn btn-outline-secondary">Sign Out</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        {* Order Items *}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Order Items</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr n:foreach="$items as $item">
+                            <td>{$item->product_name}</td>
+                            <td>${$item->price|number:2}</td>
+                            <td>{$item->quantity}</td>
+                            <td>${($item->price * $item->quantity)|number:2}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                            <td><strong>${$order->total|number:2}</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        {* Order Information *}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Order Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Status:</strong>
+                    <span class="badge
+                        {if $order->status === 'new'}bg-info
+                        {elseif $order->status === 'processing'}bg-warning
+                        {elseif $order->status === 'shipped'}bg-primary
+                        {elseif $order->status === 'completed'}bg-success
+                        {else}bg-danger{/if}">
+                        {$order->status|upper}
+                    </span>
+                </p>
+                <p class="mb-2"><strong>Created:</strong> {$order->created_at|date:'Y-m-d H:i:s'}</p>
+                <p class="mb-0"><strong>Total:</strong> ${$order->total|number:2}</p>
+            </div>
+        </div>
+
+        {* Customer Information *}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Customer Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Name:</strong> {$order->customer_name}</p>
+                <p class="mb-2"><strong>Email:</strong> {$order->email}</p>
+                <p class="mb-2"><strong>Phone:</strong> {$order->phone}</p>
+                <p class="mb-0"><strong>Address:</strong><br>{$order->address|breakLines}</p>
+            </div>
+        </div>
+
+        {* Update Status *}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Update Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a n:href="Admin:updateOrderStatus $order->id, 'processing'"
+                       class="btn btn-sm btn-warning"
+                       onclick="return confirm('Update order status to Processing?')">
+                        Mark as Processing
+                    </a>
+                    <a n:href="Admin:updateOrderStatus $order->id, 'shipped'"
+                       class="btn btn-sm btn-primary"
+                       onclick="return confirm('Update order status to Shipped?')">
+                        Mark as Shipped
+                    </a>
+                    <a n:href="Admin:updateOrderStatus $order->id, 'completed'"
+                       class="btn btn-sm btn-success"
+                       onclick="return confirm('Update order status to Completed?')">
+                        Mark as Completed
+                    </a>
+                    <a n:href="Admin:updateOrderStatus $order->id, 'cancelled'"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Cancel this order?')">
+                        Cancel Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}

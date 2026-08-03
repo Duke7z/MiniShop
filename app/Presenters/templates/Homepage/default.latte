@@ -1,0 +1,90 @@
+{block content}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Welcome to MiniShop</h1>
+        <p class="lead">Browse our products and add them to your cart</p>
+    </div>
+</div>
+
+{* Search and Filter Form *}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Search & Filter Products</h5>
+                {form searchForm}
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            {label search class => 'form-label' /}
+                            {input search}
+                        </div>
+                        <div class="col-md-3">
+                            {label category class => 'form-label' /}
+                            {input category}
+                        </div>
+                        <div class="col-md-2">
+                            {label minPrice class => 'form-label' /}
+                            {input minPrice}
+                        </div>
+                        <div class="col-md-2">
+                            {label maxPrice class => 'form-label' /}
+                            {input maxPrice}
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            {input submit}
+                            {input reset class => 'ms-2'}
+                        </div>
+                    </div>
+                {/form}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div n:foreach="$products as $product" class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{$product->name}</h5>
+                <p class="card-text text-muted">{$product->description|truncate:100}</p>
+                <p class="fw-bold text-primary">${$product->price|number:2}</p>
+                <p class="text-muted small">Category: {$product->category->name}</p>
+                <p class="text-muted small">Stock: {$product->stock} units</p>
+            </div>
+            <div class="card-footer">
+                <a n:href="Product:detail $product->slug" class="btn btn-sm btn-outline-primary">View Details</a>
+                <a n:href="Cart:add $product->id, $product->name, $product->price" class="btn btn-sm btn-success ajax-add-to-cart">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{if count($products) == 0}
+<div class="alert alert-info">No products found matching your criteria</div>
+{/if}
+
+{* Pagination *}
+{if $paginator->pageCount > 1}
+<nav aria-label="Product pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {if !$paginator->isFirst()}
+            <li class="page-item">
+                <a n:href="default, page => $paginator->page - 1, search => $filters['search'], category => $filters['category'], minPrice => $filters['minPrice'], maxPrice => $filters['maxPrice']" class="page-link">Previous</a>
+            </li>
+        {/if}
+
+        {for $i = 1; $i <= $paginator->pageCount; $i++}
+            <li class="page-item {if $i == $paginator->page}active{/if}">
+                <a n:href="default, page => $i, search => $filters['search'], category => $filters['category'], minPrice => $filters['minPrice'], maxPrice => $filters['maxPrice']" class="page-link">{$i}</a>
+            </li>
+        {/for}
+
+        {if !$paginator->isLast()}
+            <li class="page-item">
+                <a n:href="default, page => $paginator->page + 1, search => $filters['search'], category => $filters['category'], minPrice => $filters['minPrice'], maxPrice => $filters['maxPrice']" class="page-link">Next</a>
+            </li>
+        {/if}
+    </ul>
+</nav>
+{/if}
+{/block}

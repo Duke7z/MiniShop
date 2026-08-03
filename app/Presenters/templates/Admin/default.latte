@@ -1,0 +1,54 @@
+{block content}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Admin Panel - Products</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        <a n:href="Admin:orders" class="btn btn-info">📋 Orders</a>
+        <a n:href="Admin:create" class="btn btn-success">+ Add New Product</a>
+        <a n:href="Sign:out" class="btn btn-outline-secondary">Sign Out</a>
+    </div>
+</div>
+
+{if count($products) > 0}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr n:foreach="$products as $product">
+                <td>{$product->id}</td>
+                <td>{$product->name}</td>
+                <td>{$product->category->name}</td>
+                <td>${$product->price|number:2}</td>
+                <td>
+                    <span class="badge {if $product->stock > 10}bg-success{elseif $product->stock > 0}bg-warning{else}bg-danger{/if}">
+                        {$product->stock}
+                    </span>
+                </td>
+                <td>{$product->created_at|date:'Y-m-d'}</td>
+                <td>
+                    <a n:href="Admin:edit $product->id" class="btn btn-sm btn-primary">Edit</a>
+                    <a n:href="Admin:delete $product->id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this product?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{else}
+<div class="alert alert-info">
+    No products found. <a n:href="Admin:create">Create your first product</a>
+</div>
+{/if}
+{/block}

@@ -1,0 +1,37 @@
+parameters:
+    database:
+        host: mysql
+        dbname: minishop
+        user: shopuser
+        password: shoppass
+
+application:
+    errorPresenter: Error
+    mapping:
+        *: App\Presenters\*Presenter
+
+database:
+    dsn: 'mysql:host=%database.host%;dbname=%database.dbname%'
+    user: %database.user%
+    password: %database.password%
+    options:
+        lazy: yes
+
+services:
+    - App\Model\ProductRepository
+    - App\Model\CategoryRepository
+    - App\Model\OrderRepository
+    router: App\Router\RouterFactory::createRouter
+    security.passwords: Nette\Security\Passwords
+    security.authenticator: App\Model\Authenticator
+
+session:
+    expiration: 14 days
+    autoStart: true
+
+security:
+    users:
+        admin: '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
+
+http:
+    frames: true

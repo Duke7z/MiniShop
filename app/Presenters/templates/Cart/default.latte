@@ -1,0 +1,55 @@
+{block content}
+<h1>Shopping Cart</h1>
+
+{if count($cart) > 0}
+<div class="cart-table">
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr n:foreach="$cart as $id => $item" id="cart-row-{$id}">
+            <td>{$item['name']}</td>
+            <td>${$item['price']|number:2}</td>
+            <td>
+                <input type="number"
+                       class="form-control form-control-sm cart-quantity"
+                       value="{$item['quantity']}"
+                       min="1"
+                       max="99"
+                       style="width: 80px;"
+                       data-product-id="{$id}">
+            </td>
+            <td id="item-total-{$id}">${($item['price'] * $item['quantity'])|number:2}</td>
+            <td>
+                <a n:href="Cart:remove $id"
+                   class="btn btn-sm btn-danger ajax-remove-item"
+                   data-product-id="{$id}">Remove</a>
+            </td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-end"><strong>Total:</strong></td>
+            <td colspan="2"><strong id="cart-total">${$total|number:2}</strong></td>
+        </tr>
+    </tfoot>
+</table>
+</div>
+
+<div class="mt-4">
+    <a n:href="Homepage:" class="btn btn-outline-secondary">← Continue Shopping</a>
+    <a n:href="Checkout:" class="btn btn-primary">Proceed to Checkout →</a>
+</div>
+{else}
+<div class="alert alert-info mt-4">
+    Your cart is empty. <a n:href="Homepage:">Start shopping</a>
+</div>
+{/if}
+{/block}

@@ -1,0 +1,27 @@
+{block content}
+<h1>Checkout</h1>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <h3>Order Summary</h3>
+        <table class="table">
+            <tbody>
+                <tr n:foreach="$cart as $item">
+                    <td>{$item['name']}</td>
+                    <td>{$item['quantity']}x ${$item['price']|number:2}</td>
+                    <td>${($item['price'] * $item['quantity'])|number:2}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="2">Total:</td>
+                    <td>${$total|number:2}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <h3 class="mt-5">Shipping Information</h3>
+        {control checkoutForm}
+    </div>
+</div>
+{/block}
